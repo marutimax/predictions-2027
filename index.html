@@ -126,10 +126,6 @@ DATA.forEach((row, ri) => {
     b.addEventListener("mouseenter", () => { if (window.matchMedia("(hover: hover)").matches) show(); });
     faces.appendChild(b);
   });
-  const c = document.createElement("span");
-  c.className = "count";
-  c.textContent = row.count;
-  faces.appendChild(c);
 
   el.appendChild(label);
   el.appendChild(faces);
