@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What 10 AI leaders predicted for 2027</title>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --foot:#64748b; --line:#e2e8f0; --tint:#f8fafc; --accent:#2563eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 26px; margin: 0 0 6px; line-height: 1.2; }
+  .note { color: var(--muted); margin: 0 0 8px; font-size: 15px; }
+  .dl { font-size: 14px; margin: 0 0 18px; }
+  a { color: var(--accent); }
+  .chart { border-top: 2px solid var(--line); }
+  .row { display: grid; grid-template-columns: 250px 1fr; gap: 8px 12px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+  .row:nth-child(even) { background: var(--tint); }
+  .label { font-size: 15px; color: #1e293b; }
+  .faces { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .face { position: relative; width: 52px; height: 52px; padding: 0; border: 2px solid #cbd5e1; border-radius: 50%; background: #e2e8f0; cursor: pointer; overflow: hidden; }
+  .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .face:focus-visible, .face[aria-expanded="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .count { font-weight: 700; font-size: 17px; margin-left: 6px; }
+  .detail { grid-column: 1 / -1; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: 0 4px 14px rgba(15,23,42,.08); }
+  .detail[hidden] { display: none; }
+  .detail .who { font-weight: 700; }
+  .detail .handle { color: var(--muted); font-weight: 400; }
+  .detail blockquote { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--line); white-space: pre-wrap; }
+  .detail .meta { color: var(--foot); font-size: 14px; }
+  .detail .links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .detail .close { float: right; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 2px; }
+  .foot { color: var(--foot); font-size: 13px; margin-top: 14px; }
+  section.how { margin-top: 28px; border-top: 2px solid var(--line); padding-top: 14px; }
+  section.how h2 { font-size: 19px; margin: 0 0 8px; }
+  section.how p, section.how li { font-size: 15px; line-height: 1.5; color: #1e293b; }
+  @media (max-width: 640px) {
+    h1 { font-size: 22px; }
+    .row { grid-template-columns: 1fr; gap: 6px; padding: 10px 2px; }
+    .label { font-weight: 600; }
+    .face { width: 46px; height: 46px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>What 10 AI leaders predicted for 2027</h1>
+  <p class="note">Counts of public X posts, Dec 1 to Dec 31, 2026. Tap a face to see the quote and open the post.</p>
+  <p class="dl"><a href="predictions-public.csv" download>Download the data (predictions-public.csv)</a></p>
+  <div class="chart" id="chart"></div>
+  <p class="foot">Source: 11 public X posts from 10 leaders, Dec 1 to Dec 31, 2026 (cutoff Dec 31, 2026, 1:20 PM PT). Each leader is counted once per theme. Themes within 2 mentions are effectively tied.</p>
+
+  <section class="how">
+    <h2>How I counted</h2>
+    <p>I included a person only if they are a founder, lead, or researcher at an AI lab or an agent, developer-tool, or software company, or a well-known AI builder or investor, with at least 50,000 followers, and only if they posted an explicit prediction about 2027 on X between December 1 and December 31, 2026. The cutoff was December 31, 2026, 1:20 PM PT. I left out jokes and posts with no 2027 prediction, and I did not count advice on its own. I kept predictions that stated a likelihood.</p>
+    <p>The searches surfaced more than 210 accounts. Of those, 92 had at least 10,000 followers and December 2026 posts mentioning 2027 or predictions. I reviewed 46 of them in detail. The collection notes do not record how those 46 were chosen from the 92. After review, 24 leaders remained. From those 24, I kept the 10 most-followed, with at most one person per company. The 10 leaders account for 11 posts. Two of them published their 2027 lists in longer articles, one on X and one on his own website, and I read those articles in full.</p>
+    <p>I sorted 35 predictions from these 10 leaders into themes, and I counted each leader once per theme. I created the themes from the predictions I collected. The chart shows only themes that at least 2 of the 10 mention. Four themes were mentioned by only 1 of the 10: evals, agent interfaces and harnesses, forward deployed engineering, and AI video and creative media. This is not a survey. It is a count of public posts on X.</p>
+  </section>
+</main>
+<script>
+const DATA = [{"label": "Physical AI, robotics & hardware", "count": 4, "items": [{"name": "Yann LeCun", "handle": "@ylecun", "avatar": "avatars/ylecun.jpg", "quotes": ["Physical AI will make progress in 2027. But 1. it won't be LLM based."], "urls": ["https://x.com/ylecun/status/2129231993304920487"], "dates": ["Dec 5, 2026"], "articles": [], "hedged": false}, {"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["100,000+ humanoid robots will ship. The majority of them will be made in China, and used in factories and warehouses."], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}, {"name": "Rowan Cheung", "handle": "@rowancheung", "avatar": "avatars/rowancheung.jpg", "quotes": ["I do think 2027 will have a big AI hardware moment"], "urls": ["https://x.com/rowancheung/status/2128203783268360193"], "dates": ["Dec 2, 2026"], "articles": [], "hedged": true}, {"name": "Sebastian Raschka", "handle": "@rasbt", "avatar": "avatars/rasbt.jpg", "quotes": ["it'll become much more routine to use a general-purpose computer-use agent (like Astra in the Codex/ChatGPT app) to operate a robot directly through the same remote-control software a person uses"], "urls": ["https://x.com/rasbt/status/2138643560694157364"], "dates": ["Dec 31, 2026"], "articles": ["https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"], "hedged": false}]}, {"label": "Agent security & cyber defense", "count": 3, "items": [{"name": "Aaron Levie", "handle": "@levie", "avatar": "avatars/levie.jpg", "quotes": ["Cybersecurity dominates: this will be the #1 topic in enterprise AI in 2027. The first major component is the need to protect your enterprise from all new cybersecurity attack vectors that agents are enabling."], "urls": ["https://x.com/levie/status/2138684821333537222"], "dates": ["Dec 31, 2026"], "articles": [], "hedged": false}, {"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["A cyber attack on critical infrastructure. Cyber incidents will explode as the cost of attacks plummet... A serious loss of control incident."], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}, {"name": "Guillermo Rauch", "handle": "@rauchg", "avatar": "avatars/rauchg.jpg", "quotes": ["The only real solution is microVM boundary. v8 isolates and containers are DOA in 2027"], "urls": ["https://x.com/rauchg/status/2136229310390514010"], "dates": ["Dec 24, 2026"], "articles": [], "hedged": false}]}, {"label": "Autonomous & persistent agents", "count": 3, "items": [{"name": "Aaron Levie", "handle": "@levie", "avatar": "avatars/levie.jpg", "quotes": ["we're seeing 10-100X gains when you have agents running in parallel in the background... we can expect agents become the dominant users of data and tools in the enterprise in 2027."], "urls": ["https://x.com/levie/status/2138684821333537222"], "dates": ["Dec 31, 2026"], "articles": [], "hedged": false}, {"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["Self-sustaining agents (SSAs) that can run whole companies will autonomously earn money and spend it on the compute they need"], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}, {"name": "Lee Robinson", "handle": "@leerob", "avatar": "avatars/leerob.jpg", "quotes": ["I still don't think there's been a ChatGPT moment for persistent agents. That will happen in 2027."], "urls": ["https://x.com/leerob/status/2137991428970316217"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}]}, {"label": "AI regulation, governance & safety controls", "count": 3, "items": [{"name": "Jason Calacanis", "handle": "@Jason", "avatar": "avatars/Jason.jpg", "quotes": ["Simply put, most communities will cap AVs, and some will ban them... AVs will face increased scrutiny because of job loss."], "urls": ["https://x.com/Jason/status/2131901373645988298"], "dates": ["Dec 12, 2026"], "articles": [], "hedged": false}, {"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["Frontier API access will be gated by risk-based KYC... World leaders agree to a pause... The agreement will put a cap on intelligence and set the safety milestones"], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}, {"name": "Bindu Reddy", "handle": "@bindureddy", "avatar": "avatars/bindureddy.jpg", "quotes": ["Ant will lobby for more AI regulation but Trump will not ban open source"], "urls": ["https://x.com/bindureddy/status/2136674336937554420"], "dates": ["Dec 26, 2026"], "articles": [], "hedged": false}]}, {"label": "Coding & software transformation", "count": 3, "items": [{"name": "Aaron Levie", "handle": "@levie", "avatar": "avatars/levie.jpg", "quotes": ["there will be a bigger premium on any work that looks like code. As a result, more work will become coding shaped because this is the work that can best automated more easily."], "urls": ["https://x.com/levie/status/2138684821333537222"], "dates": ["Dec 31, 2026"], "articles": [], "hedged": false}, {"name": "Guillermo Rauch", "handle": "@rauchg", "avatar": "avatars/rauchg.jpg", "quotes": ["Each grain of sand is a merged PR. 2026 saw a massive acceleration. 2027 will be even faster."], "urls": ["https://x.com/rauchg/status/2138451554386813098"], "dates": ["Dec 31, 2026"], "articles": [], "hedged": false}, {"name": "Sebastian Raschka", "handle": "@rasbt", "avatar": "avatars/rasbt.jpg", "quotes": ["as it gets cheaper and easier to develop software, we'll see a lot more new software in 2027. And I think that'll make software reviewers I trust a lot more valuable."], "urls": ["https://x.com/rasbt/status/2138643560694157364"], "dates": ["Dec 31, 2026"], "articles": ["https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"], "hedged": true}]}, {"label": "Open-weight & local/sovereign models", "count": 3, "items": [{"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["Open weight models fall behind. The top labs are pulling up the ladder and will crack down on distillation."], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}, {"name": "Sebastian Raschka", "handle": "@rasbt", "avatar": "avatars/rasbt.jpg", "quotes": ["2. The open-weight gap. I expect the best open-weight LLMs to stay roughly 3 to 6 months behind the best publicly available proprietary LLMs"], "urls": ["https://x.com/rasbt/status/2138643560694157364"], "dates": ["Dec 31, 2026"], "articles": ["https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"], "hedged": false}, {"name": "Bindu Reddy", "handle": "@bindureddy", "avatar": "avatars/bindureddy.jpg", "quotes": ["Amazon and Microsoft face an existential threat and support open source"], "urls": ["https://x.com/bindureddy/status/2136674336937554420"], "dates": ["Dec 26, 2026"], "articles": [], "hedged": false}]}, {"label": "Org redesign & smaller teams", "count": 2, "items": [{"name": "Aaron Levie", "handle": "@levie", "avatar": "avatars/levie.jpg", "quotes": ["Teams in large companies and startups that deploy agents effectively will stand out from their peers far more meaningfully this coming year... If a 50 person company can threaten a 500 person company with cheaper or faster services, eventually the latter has to pay immense attention."], "urls": ["https://x.com/levie/status/2138684821333537222"], "dates": ["Dec 31, 2026"], "articles": [], "hedged": false}, {"name": "Jason Calacanis", "handle": "@Jason", "avatar": "avatars/Jason.jpg", "quotes": ["my bet is on \"static team size\" at large companies... It's faster to build an agent today than to recruit a human, and that's what we see in start-ups"], "urls": ["https://x.com/Jason/status/2131901373645988298"], "dates": ["Dec 12, 2026"], "articles": [], "hedged": true}]}, {"label": "Compute, chips & token economics", "count": 2, "items": [{"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["Frontier labs will break away with 100x more compute... Compared with models trained at the beginning of 2026, we'll exit 2027 with models that use another 10x on training, and a further 10x if you count all the computing done by swarms of long-running agents"], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}, {"name": "Bindu Reddy", "handle": "@bindureddy", "avatar": "avatars/bindureddy.jpg", "quotes": ["Nvidia comes roaring back... Token prices drop by 80%"], "urls": ["https://x.com/bindureddy/status/2136674336937554420"], "dates": ["Dec 26, 2026"], "articles": [], "hedged": false}]}, {"label": "Bio, healthcare & scientific discovery", "count": 2, "items": [{"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["Biology will see a decade of breakthroughs. AI will design proteins, antibodies and gene therapies faster than labs can test them... AI diagnosis will exceed the best doctors."], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}, {"name": "Bindu Reddy", "handle": "@bindureddy", "avatar": "avatars/bindureddy.jpg", "quotes": ["cancer won't be solved because wet lab testing takes forever"], "urls": ["https://x.com/bindureddy/status/2136674336937554420"], "dates": ["Dec 26, 2026"], "articles": [], "hedged": false}]}, {"label": "New model architectures & lab competition", "count": 2, "items": [{"name": "Sebastian Raschka", "handle": "@rasbt", "avatar": "avatars/rasbt.jpg", "quotes": ["1. Looped transformers. My guess is that 30-50% of the open-weight LLM releases in the second half of 2027 will reuse transformer blocks in a loop."], "urls": ["https://x.com/rasbt/status/2138643560694157364"], "dates": ["Dec 31, 2026"], "articles": ["https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"], "hedged": true}, {"name": "Bindu Reddy", "handle": "@bindureddy", "avatar": "avatars/bindureddy.jpg", "quotes": ["Google, Grok and Muse catch up to OpenAI and Anthropic... SSI from Ilya and one other lab makes a big breakthrough"], "urls": ["https://x.com/bindureddy/status/2136674336937554420"], "dates": ["Dec 26, 2026"], "articles": [], "hedged": false}]}, {"label": "AGI, superintelligence & RSI", "count": 2, "items": [{"name": "Elon Musk", "handle": "@elonmusk", "avatar": "avatars/elonmusk.jpg", "quotes": ["Digital super intelligence will exceed almost all (maybe all) humans at everything in 2027"], "urls": ["https://x.com/elonmusk/status/2136330436267622853"], "dates": ["Dec 25, 2026"], "articles": [], "hedged": true}, {"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["an alien intelligence that's on track to be far smarter and more capable than any human by the end of 2027... RSI causes an 'intelligence take off'."], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}]}, {"label": "Jobs, labor shifts & UBI", "count": 2, "items": [{"name": "Jason Calacanis", "handle": "@Jason", "avatar": "avatars/Jason.jpg", "quotes": ["Given how many firms have perfected (or are about to perfect) autonomous driving, we will see significant job losses for both drivers and couriers in 2027."], "urls": ["https://x.com/Jason/status/2131901373645988298"], "dates": ["Dec 12, 2026"], "articles": [], "hedged": false}, {"name": "Mustafa Suleyman", "handle": "@mustafasuleyman", "avatar": "avatars/mustafasuleyman.jpg", "quotes": ["AI will be able to do most of the tasks of a digital knowledge worker... August 2027... A Tax on Tokens... The first step towards UBI"], "urls": ["https://x.com/mustafasuleyman/status/2137942334503370810"], "dates": ["Dec 29, 2026"], "articles": [], "hedged": false}]}];
+const chart = document.getElementById("chart");
+let openPanel = null;
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function closePanel() {
+  if (!openPanel) return;
+  openPanel.panel.hidden = true;
+  openPanel.btn.setAttribute("aria-expanded", "false");
+  openPanel = null;
+}
+
+function panelHtml(it) {
+  let h = '<button class="close" type="button" aria-label="Close">&times;</button>';
+  h += '<div><span class="who">' + esc(it.name) + '</span> <span class="handle">' + esc(it.handle) + '</span></div>';
+  it.quotes.forEach(q => { h += '<blockquote>' + esc(q) + '</blockquote>'; });
+  h += '<div class="meta">Posted ' + esc(it.dates.join(", ")) + (it.hedged ? ". This prediction states a likelihood or a guess." : "") + '</div>';
+  h += '<div class="links">';
+  it.urls.forEach((u, i) => { h += '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Open the post on X' + (it.urls.length > 1 ? " (" + (i + 1) + ")" : "") + '</a>'; });
+  it.articles.forEach(u => { h += '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Read the article</a>'; });
+  h += '</div>';
+  return h;
+}
+
+DATA.forEach((row, ri) => {
+  const el = document.createElement("div");
+  el.className = "row";
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = row.label;
+  const faces = document.createElement("div");
+  faces.className = "faces";
+  const panel = document.createElement("div");
+  panel.className = "detail";
+  panel.hidden = true;
+  panel.id = "detail-" + ri;
+
+  row.items.forEach(it => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "face";
+    b.setAttribute("aria-label", it.name + " " + it.handle + ", " + row.label);
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-controls", panel.id);
+    if (it.avatar) {
+      const img = document.createElement("img");
+      img.src = it.avatar;
+      img.alt = "";
+      img.loading = "lazy";
+      b.appendChild(img);
+    }
+    const show = () => {
+      if (openPanel && openPanel.btn === b) return;
+      closePanel();
+      panel.innerHTML = panelHtml(it);
+      panel.hidden = false;
+      b.setAttribute("aria-expanded", "true");
+      openPanel = { panel, btn: b };
+      panel.querySelector(".close").addEventListener("click", closePanel);
+    };
+    b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (openPanel && openPanel.btn === b) { closePanel(); } else { show(); }
+    });
+    b.addEventListener("mouseenter", () => { if (window.matchMedia("(hover: hover)").matches) show(); });
+    faces.appendChild(b);
+  });
+  const c = document.createElement("span");
+  c.className = "count";
+  c.textContent = row.count;
+  faces.appendChild(c);
+
+  el.appendChild(label);
+  el.appendChild(faces);
+  el.appendChild(panel);
+  chart.appendChild(el);
+});
+
+document.addEventListener("click", (ev) => { if (openPanel && !openPanel.panel.contains(ev.target)) closePanel(); });
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closePanel(); });
+</script>
+</body>
+</html>
