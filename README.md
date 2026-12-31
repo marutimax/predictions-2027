@@ -15,3 +15,7 @@ This is a count of public X posts, not a survey.
 - [predictions-public.csv](predictions-public.csv): each prediction, its theme, the exact quote and a link to the original post.
 - [leaders-public.csv](leaders-public.csv): the 10 leaders included in the chart.
 - [leaders-roles-public.csv](leaders-roles-public.csv): the 17 founders, CEOs and C-level leaders who qualified, with their roles, role sources and follower counts checked on Dec 31, 2026, and whether each is in the final 10. Michael Truell qualified but was left out because SpaceXSI is under the same owner as Elon Musk, and companies under the same owner count as one company.
+
+## Build your own
+
+To make your own chart and analysis for the leaders you follow, follow [BUILD-YOUR-OWN.md](BUILD-YOUR-OWN.md). It uses [template-leaders.csv](template-leaders.csv), [template-predictions.csv](template-predictions.csv), [themes.md](themes.md) and [prompt.md](prompt.md). The script [build_chart.py](build_chart.py) draws a bar chart from your two files and needs Python 3.10 or newer and Pillow ([requirements.txt](requirements.txt)).

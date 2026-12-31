@@ -1,0 +1,2 @@
+prediction_id,handle,name,theme_id,theme,paraphrase,exact_quote,post_url,linked_article_url,post_date_utc,hedged,hedge_note,label_evals_or_verification,label_model_change_or_swap,label_agent_governance,label_harness_change,label_spend_caps
+EXAMPLE-P59,@hwchase17,EXAMPLE (delete this row): Harrison Chase,governance_reg,"AI regulation, governance & safety controls",EXAMPLE: 2027 is the year of agent governance.,2027 is the year of agent governance,https://x.com/hwchase17/status/2137708657597112398,,2026-12-29,no,,,,yes,,
