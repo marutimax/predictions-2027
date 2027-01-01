@@ -115,7 +115,7 @@ Coding means assigning a theme to each prediction. Use [themes.md](themes.md), w
 
 Check your coding with a second pass. Ask another person, or a fresh AI assistant conversation, to code the same quotes without seeing your choices. Give them only `prediction_id`, `exact_quote` and the theme list. If you do the second pass yourself, wait a while and hide your first choices. Ask the second coder to assign one theme to each quote from [themes.md](themes.md) and return the prediction ID with its theme.
 
-When both codings are finished, compare them row by row. Agreement is the number of rows with the same theme divided by the number of rows coded. In my analysis, a separate AI model re-coded all 34 predictions blind and matched my coding on 31 of 34. I reviewed each of the three differences. Write down which theme you kept for each difference and why. Report the agreement before you resolve differences, since resolving them changes the result.
+When both codings are finished, compare them row by row. Agreement is the number of rows with the same theme divided by the number of rows coded. In my analysis, a separate AI model re-coded all 34 predictions blind and matched the first pass on 31 of 34. I reviewed each of the three differences. Write down which theme you kept for each difference and why. Report the agreement before you resolve differences, since resolving them changes the result.
 
 ## 5. Count leaders per theme
 
