@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  PAGE TEMPLATE
+  1. Fill in only the DATA section inside the script at the bottom. Replace every EXAMPLE entry.
+  2. Keep the rest of the file, including the layout, as it is.
+  3. Save the result as a single HTML file. All styles and scripts are already included.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictions for 2027</title>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --foot:#64748b; --line:#e2e8f0; --tint:#f8fafc; --accent:#2563eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 26px; margin: 0 0 6px; line-height: 1.2; }
+  .note { color: var(--muted); margin: 0 0 8px; font-size: 15px; }
+  .dl { font-size: 14px; margin: 0 0 18px; }
+  a { color: var(--accent); }
+  .chart { border-top: 2px solid var(--line); }
+  .row { display: grid; grid-template-columns: 250px 1fr; gap: 8px 12px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+  .row:nth-child(even) { background: var(--tint); }
+  .label { font-size: 15px; color: #1e293b; }
+  .faces { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .face { position: relative; width: 52px; height: 52px; padding: 0; border: 2px solid #cbd5e1; border-radius: 50%; background: #e2e8f0; cursor: pointer; overflow: hidden; }
+  .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .face:focus-visible, .face[aria-expanded="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .sub { color: #64748b; font-weight: 700; font-size: 14px; margin-top: 2px; }
+  .count { font-weight: 700; font-size: 17px; margin-left: 6px; }
+  .detail { grid-column: 1 / -1; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: 0 4px 14px rgba(15,23,42,.08); }
+  .detail[hidden] { display: none; }
+  .detail .who { font-weight: 700; }
+  .detail .handle { color: var(--muted); font-weight: 400; }
+  .detail blockquote { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--line); white-space: pre-wrap; }
+  .detail .meta { color: var(--foot); font-size: 14px; }
+  .detail .links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .detail .close { float: right; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 2px; }
+  .foot { color: var(--foot); font-size: 13px; margin-top: 14px; }
+  section.how { margin-top: 28px; border-top: 2px solid var(--line); padding-top: 14px; }
+  section.how h2 { font-size: 19px; margin: 0 0 8px; }
+  section.how p, section.how li { font-size: 15px; line-height: 1.5; color: #1e293b; }
+  @media (max-width: 640px) {
+    h1 { font-size: 22px; }
+    .row { grid-template-columns: 1fr; gap: 6px; padding: 10px 2px; }
+    .label { font-weight: 600; }
+    .face { width: 46px; height: 46px; }
+  }
+
+  section.how ul { margin:0; padding-left:20px; }
+  section.how li { margin:0 0 8px; }
+  .prompt-box { border:1px solid var(--line); border-radius:10px; background:var(--tint); overflow:hidden; }
+  .prompt-bar { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted); }
+  .copy-btn { min-width:76px; min-height:40px; padding:8px 16px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+  #build-prompt { display:block; box-sizing:border-box; width:100%; height:270px; margin:0; padding:12px; border:0; border-radius:0; background:var(--tint); color:#1e293b; font:inherit; font-size:14px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; resize:none; }
+  .copy-btn:focus-visible, .text-btn:focus-visible, details summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  #build-prompt:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  .prompt-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:6px; }
+  .text-btn { border:0; background:none; color:var(--accent); font:inherit; font-size:14px; padding:6px 0; cursor:pointer; }
+  #copy-status { font-size:14px; color:var(--muted); }
+  section.how .guide-link, section.how .guide-link a { font-size:13px; }
+  section.how .guide-link { margin:8px 0 0; }
+  details.full-method { margin-top:12px; }
+  details.full-method summary { cursor:pointer; color:var(--accent); font-size:14px; padding:4px 0; }
+  details.full-method p { margin:12px 0; }
+
+  .byline { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:12px 0 14px; font-size:14px; color:var(--muted); }
+  .byline img { display:block; width:32px; height:32px; border-radius:50%; object-fit:cover; margin-right:-4px; }
+  .byline-name { color:#1e293b; font-weight:600; }
+  .byline a { color:var(--muted); text-decoration:underline; text-underline-offset:2px; padding:4px 0; }
+  .face { display: inline-flex; align-items: center; justify-content: center; color: #334155; font-family: inherit; font-weight: 700; font-size: 16px; }
+  .chart { margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="page-title"></h1>
+  <p class="note" id="page-subtitle"></p>
+  <p class="note" id="page-dates"></p>
+  <p class="note">Tap or click a leader to see their quotes and open the post.</p>
+  <div class="chart" id="chart"></div>
+
+  <section class="how" id="page-summary-section">
+    <h2>Summary</h2>
+    <p id="page-summary"></p>
+  </section>
+</main>
+<script>
+// ==================== DATA: FILL IN THIS SECTION ====================
+// Replace all EXAMPLE entries with your own results.
+// Put text in double quotes. Write a double quote inside text with a backslash before it.
+// Write a line break as backslash followed by n.
+// Replace any less-than sign in the text with backslash followed by u003c so the HTML stays valid.
+
+const PAGE = {
+  title: "EXAMPLE: What leaders predicted for 2027", // Title of the page.
+  subtitle: "This example page shows how the interactive chart works.", // One sentence describing the page.
+  dateRange: "December 1 to December 31, 2026", // Date range of the posts you searched.
+  summary: "EXAMPLE: A short summary of where these leaders agree, where they split, and what few of them mention.", // Leave "" to hide the summary.
+  byline: "" // Optional: the name of the person who made the page. Leave "" to hide it.
+};
+
+// LEADERS: one entry for each person.
+// name: full name.
+// handle: X handle including @. Each leader must have a different handle.
+// role: job title and organization, or "" if unknown.
+// avatar: full image URL starting with https://, or "" to show initials. Initials also appear if the image fails to load.
+// initials: optional letters to show instead of an image, or "" to make initials from the name.
+const LEADERS = [
+  {
+    name: "EXAMPLE Leader",
+    handle: "@example",
+    role: "EXAMPLE role",
+    avatar: "",
+    initials: "EX"
+  }
+];
+
+// THEMES: one entry for each theme you use. The page sorts them automatically by the number of leaders.
+// name: theme name.
+// definition: one sentence explaining the theme.
+// singlePersonFlag: "" or a short note when the theme is driven by one person, for example "Driven by one leader".
+const THEMES = [
+  {
+    name: "EXAMPLE theme: Autonomous & persistent agents",
+    definition: "Agents that run on their own or for long periods.",
+    singlePersonFlag: ""
+  }
+];
+
+// PREDICTIONS: one entry for each prediction. The page counts each leader only once per theme.
+// leader: the leader's handle, exactly as written in LEADERS.
+// theme: the theme name, exactly as written in THEMES.
+// quote: the exact words from the post.
+// url: direct link to the post.
+// date: the date of the post, for example "Dec 5, 2026".
+// hedged: optional. Set to true if the prediction uses words like "I think" or "maybe".
+// articleUrl: optional link to a longer article associated with the post.
+const PREDICTIONS = [
+  {
+    leader: "@example",
+    theme: "EXAMPLE theme: Autonomous & persistent agents",
+    quote: "EXAMPLE quote: In 2027, more agents will work on their own for days at a time.",
+    url: "https://example.com/example-post",
+    date: "Dec 5, 2026",
+    hedged: false
+  }
+];
+// ==================== END OF DATA: DO NOT EDIT BELOW ====================
+
+const chart = document.getElementById("chart");
+let openPanel = null;
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function safeLink(u) { return /^https?:\/\//i.test(String(u || "")) ? String(u) : "#"; }
+
+function closePanel() {
+  if (!openPanel) return;
+  openPanel.panel.hidden = true;
+  openPanel.btn.setAttribute("aria-expanded", "false");
+  openPanel = null;
+}
+
+document.title = PAGE.title;
+document.getElementById("page-title").textContent = PAGE.title;
+document.getElementById("page-subtitle").textContent = PAGE.subtitle || "";
+document.getElementById("page-dates").textContent = PAGE.dateRange ? "Posts from " + PAGE.dateRange + "." : "";
+document.getElementById("page-summary").textContent = PAGE.summary || "";
+document.getElementById("page-summary").style.whiteSpace = "pre-wrap";
+document.getElementById("page-summary-section").hidden = !PAGE.summary;
+if (PAGE.byline) {
+  const byline = document.createElement("div");
+  byline.className = "byline";
+  const name = document.createElement("span");
+  name.className = "byline-name";
+  name.textContent = PAGE.byline;
+  byline.appendChild(name);
+  document.getElementById("page-title").after(byline);
+}
+
+const leaderMap = new Map(LEADERS.map(l => [l.handle, l]));
+const grouped = new Map(THEMES.map(t => [t.name, { label: t.name, definition: t.definition || "", flag: t.singlePersonFlag || "", people: new Map() }]));
+const counted = new Set();
+PREDICTIONS.forEach((p, i) => {
+  const leader = leaderMap.get(p.leader);
+  if (!leader) { console.warn("Prediction " + (i + 1) + " has no matching leader:", p.leader); return; }
+  if (!grouped.has(p.theme)) grouped.set(p.theme, { label: p.theme, definition: "", flag: "", people: new Map() });
+  const people = grouped.get(p.theme).people;
+  if (!people.has(p.leader)) people.set(p.leader, { ...leader, predictions: [] });
+  people.get(p.leader).predictions.push(p);
+  counted.add(p.leader);
+});
+const totalLeaders = counted.size;
+
+// More leaders come first. Themes with the same number of leaders keep their original order.
+const DATA = [...grouped.values()]
+  .filter(row => row.people.size > 0)
+  .map(row => ({ ...row, count: row.people.size, items: [...row.people.values()] }))
+  .sort((a, b) => b.count - a.count);
+
+function panelHtml(it) {
+  let h = '<button class="close" type="button" aria-label="Close">&times;</button>';
+  h += '<div><span class="who">' + esc(it.name) + '</span> <span class="handle">' + esc(it.handle) + '</span></div>';
+  if (it.role) h += '<div class="meta">' + esc(it.role) + '</div>';
+  it.predictions.forEach(q => {
+    h += '<blockquote>' + esc(q.quote) + '</blockquote>';
+    h += '<div class="meta">Posted ' + esc(q.date) + (q.hedged ? ". This prediction states a likelihood or a guess." : "") + '</div>';
+    h += '<div class="links">';
+    h += '<a href="' + esc(safeLink(q.url)) + '" target="_blank" rel="noopener noreferrer">Open the post on X</a>';
+    if (q.articleUrl) h += '<a href="' + esc(safeLink(q.articleUrl)) + '" target="_blank" rel="noopener noreferrer">Read the article</a>';
+    h += '</div>';
+  });
+  return h;
+}
+
+function initialsFor(it) {
+  if (it.initials) return it.initials;
+  const words = String(it.name || it.handle || "?").trim().split(/\s+/);
+  return (words[0].charAt(0) + (words.length > 1 ? words[words.length - 1].charAt(0) : "")).toUpperCase();
+}
+
+DATA.forEach((row, ri) => {
+  const el = document.createElement("div");
+  el.className = "row";
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = row.label;
+  if (row.definition) label.title = row.definition;
+  const sub = document.createElement("div");
+  sub.className = "sub";
+  sub.textContent = row.count + " of " + totalLeaders;
+  label.appendChild(sub);
+  const flag = row.flag || (row.count === 1 && totalLeaders > 1 ? "Driven by one leader" : "");
+  if (flag) {
+    const f = document.createElement("div");
+    f.className = "sub";
+    f.style.fontWeight = "400";
+    f.textContent = flag;
+    label.appendChild(f);
+  }
+  const faces = document.createElement("div");
+  faces.className = "faces";
+  const panel = document.createElement("div");
+  panel.className = "detail";
+  panel.hidden = true;
+  panel.id = "detail-" + ri;
+
+  row.items.forEach(it => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "face";
+    b.setAttribute("aria-label", it.name + " " + it.handle + ", " + row.label);
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-controls", panel.id);
+    if (it.avatar && (/^https?:\/\//i.test(it.avatar) || /^data:image\//i.test(it.avatar))) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => { b.textContent = initialsFor(it); });
+      img.src = it.avatar;
+      b.appendChild(img);
+    } else {
+      b.textContent = initialsFor(it);
+    }
+    const show = () => {
+      if (openPanel && openPanel.btn === b) return;
+      closePanel();
+      panel.innerHTML = panelHtml(it);
+      panel.hidden = false;
+      b.setAttribute("aria-expanded", "true");
+      openPanel = { panel, btn: b };
+      panel.querySelector(".close").addEventListener("click", closePanel);
+    };
+    b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (openPanel && openPanel.btn === b) { closePanel(); } else { show(); }
+    });
+    b.addEventListener("mouseenter", () => { if (window.matchMedia("(hover: hover)").matches) show(); });
+    faces.appendChild(b);
+  });
+
+  el.appendChild(label);
+  el.appendChild(faces);
+  el.appendChild(panel);
+  chart.appendChild(el);
+});
+
+if (!DATA.length) {
+  const empty = document.createElement("p");
+  empty.className = "note";
+  empty.textContent = "No predictions to show.";
+  chart.appendChild(empty);
+}
+
+document.addEventListener("click", (ev) => { if (openPanel && !openPanel.panel.contains(ev.target)) closePanel(); });
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closePanel(); });
+</script>
+</body>
+</html>
