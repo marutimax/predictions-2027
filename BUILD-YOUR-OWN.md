@@ -40,7 +40,7 @@ Write down your selection rule before you look at anyone's predictions. This sto
 
 For example, your rule could be: "These five engineering leaders whose work I read. I will use their public X posts from December 1 to December 31, 2026, Pacific Time. I will keep explicit predictions about 2027."
 
-My searches surfaced more than 210 accounts. Of those, 92 had at least 10,000 followers and December 2026 posts mentioning 2027 or predictions, and I reviewed 46 in detail. After review, 24 qualified. Of those, 17 were founders, CEOs or other C-level leaders, and I kept the 10 with the most followers on X, with one person per company. Companies under the same owner counted as one company. I changed my own rule during the work by narrowing it to founders and C-level leaders. If you change your rule, say so and explain why.
+My searches surfaced more than 210 accounts. Of those, 92 had at least 10,000 followers and December 2026 posts mentioning 2027 or predictions, and I reviewed 46 in detail. After review, 24 qualified. Of those, 17 were founders, CEOs or other C-level leaders, and I initially kept the 10 with the most followers on X, with one person per company. My original searches missed Chamath Palihapitiya. I added him later as a qualifying founder, bringing the totals to 25 qualifying leaders and 18 founders, CEOs or C-level leaders. From those 18, I kept the 11 most-followed, with one person per company. Companies under the same owner counted as one company. I changed my own rule during the work by narrowing it to founders and C-level leaders. If you change your rule, say so and explain why.
 
 Copy `template-leaders.csv` to `my-leaders.csv`. List each person once and use the same handle throughout, such as `@levie`.
 
@@ -115,15 +115,15 @@ Coding means assigning a theme to each prediction. Use [themes.md](themes.md), w
 
 Check your coding with a second pass. Ask another person, or a fresh AI assistant conversation, to code the same quotes without seeing your choices. Give them only `prediction_id`, `exact_quote` and the theme list. If you do the second pass yourself, wait a while and hide your first choices. Ask the second coder to assign one theme to each quote from [themes.md](themes.md) and return the prediction ID with its theme.
 
-When both codings are finished, compare them row by row. Agreement is the number of rows with the same theme divided by the number of rows coded. In my analysis, a separate AI model re-coded all 34 predictions blind and matched the first pass on 31 of 34. I reviewed each of the three differences. Write down which theme you kept for each difference and why. Report the agreement before you resolve differences, since resolving them changes the result.
+When both codings are finished, compare them row by row. Agreement is the number of rows with the same theme divided by the number of rows coded. In my analysis, a separate AI model re-coded the original 34 predictions blind and matched the first pass on 31 of 34. I reviewed each of the three differences. Chamath's prediction was added after that check and coded by the same method. Write down which theme you kept for each difference and why. Report the agreement before you resolve differences, since resolving them changes the result.
 
 ## 5. Count leaders per theme
 
 Count each leader only once per theme. If one leader made four predictions about security, that leader adds one to the security count. Write each result as N of M leaders. N is the number of different leaders who mentioned the theme, and M is the number of leaders in your final list.
 
-In my data, 4 of 10 leaders mentioned physical AI, 4 of 10 mentioned agent security, and 4 of 10 mentioned AI regulation or governance. Also list the themes that only one leader mentioned and the themes that no leader mentioned.
+In my data, 4 of 11 leaders mentioned physical AI, 4 of 11 mentioned agent security, and 4 of 11 mentioned AI regulation or governance. Also list the themes that only one leader mentioned and the themes that no leader mentioned.
 
-Then check whether one leader drives a theme. List the number of themes each leader mentioned, starting with the person who wrote the longest list. Remove that person and count again with one fewer leader in the total. Repeat with other people if one theme seems to depend on them. Without Mustafa Suleyman's long list, 7 themes in my data still had at least 2 of the remaining 9 leaders.
+Then check whether one leader drives a theme. List the number of themes each leader mentioned, starting with the person who wrote the longest list. Remove that person and count again with one fewer leader in the total. Repeat with other people if one theme seems to depend on them. Without Mustafa Suleyman's long list, 8 themes in my data still had at least 2 of the remaining 10 leaders.
 
 ## 6. Make the chart
 

@@ -1,6 +1,6 @@
 # Themes
 
-I created these themes from the 34 predictions I collected. These are the definitions given to the separate AI model that re-coded the predictions blind.
+I created these themes from the original 34 predictions I collected. These are the definitions given to the separate AI model that re-coded the predictions blind.
 
 | Theme | theme_id | Definition |
 |---|---|---|
