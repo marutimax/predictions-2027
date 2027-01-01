@@ -1,2 +1,0 @@
-rank_by_followers,name,handle,role,company,role_category,followers,post_url,post_date_utc,predictions_coded,followers_at_collection,role_title,role_source,c_level_or_founder
-10,EXAMPLE (delete this row): Harrison Chase,@hwchase17,"Co-founder & CEO, LangChain",LangChain,Agent / Dev-Tool / SaaS Leader,155254,https://x.com/hwchase17/status/2137708657597112398,2026-12-29,1,155248,"Co-founder and CEO, LangChain","Live X bio: ""@LangChain"" (no title). Web: https://www.unifygtm.com/insights/executives/langchain-ceo says Harrison Chase is CEO and co-founder of LangChain.",yes
