@@ -41,26 +41,85 @@
     .label { font-weight: 600; }
     .face { width: 46px; height: 46px; }
   }
+
+  section.how ul { margin:0; padding-left:20px; }
+  section.how li { margin:0 0 8px; }
+  .prompt-box { border:1px solid var(--line); border-radius:10px; background:var(--tint); overflow:hidden; }
+  .prompt-bar { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted); }
+  .copy-btn { min-width:76px; min-height:40px; padding:8px 16px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+  #build-prompt { display:block; box-sizing:border-box; width:100%; height:270px; margin:0; padding:12px; border:0; border-radius:0; background:var(--tint); color:#1e293b; font:inherit; font-size:14px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; resize:none; }
+  .copy-btn:focus-visible, .text-btn:focus-visible, details summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  #build-prompt:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  .prompt-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:6px; }
+  .text-btn { border:0; background:none; color:var(--accent); font:inherit; font-size:14px; padding:6px 0; cursor:pointer; }
+  #copy-status { font-size:14px; color:var(--muted); }
+  section.how .guide-link, section.how .guide-link a { font-size:13px; }
+  section.how .guide-link { margin:8px 0 0; }
+  details.full-method { margin-top:12px; }
+  details.full-method summary { cursor:pointer; color:var(--accent); font-size:14px; padding:4px 0; }
+  details.full-method p { margin:12px 0; }
+
+  .byline { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:12px 0 14px; font-size:14px; color:var(--muted); }
+  .byline img { display:block; width:32px; height:32px; border-radius:50%; object-fit:cover; margin-right:-4px; }
+  .byline-name { color:#1e293b; font-weight:600; }
+  .byline a { color:var(--muted); text-decoration:underline; text-underline-offset:2px; padding:4px 0; }
 </style>
 </head>
 <body>
 <main>
   <h1>What 10 AI founders and CEOs predicted for 2027</h1>
-  <p class="note">Counts of public X posts, Dec 1 to Dec 31, 2026. Tap a face to see the quote and open the post.</p>
+  <div class="byline">
+    <img src="avatars/maruti.jpg" alt="" width="32" height="32">
+    <span class="byline-name">Maruti C</span>
+    <a href="https://github.com/marutimax">GitHub</a>
+    <a href="https://x.com/max_mc2" aria-label="Maruti C on X">X</a>
+  </div>
+  <p class="note">Tap or click a leader to see their quotes and open the post.</p>
   <p class="dl"><a href="predictions-public.csv" download>Download the data (predictions-public.csv)</a></p>
   <div class="chart" id="chart"></div>
-  <p class="foot">Source: 12 public X posts from 10 leaders, Dec 1 to Dec 31, 2026 (cutoff Dec 31, 2026, 1:20 PM PT). Each leader is counted once per theme. Themes within 2 mentions are effectively tied.</p>
 
   <section class="how" id="build-your-own">
     <h2>Build your own</h2>
-    <p>You can make a chart and write your own analysis for the leaders you follow. Start with the <a href="https://github.com/marutimax/predictions-2027/blob/main/BUILD-YOUR-OWN.md">step-by-step instructions</a>, which include blank templates, the theme list and a prompt you can give an AI assistant.</p>
+    <p>Copy this prompt into your AI assistant or agent and fill in the blanks at the top, and it will do the rest.</p>
+    <div class="prompt-box">
+      <div class="prompt-bar"><span>Copy-paste prompt</span><button type="button" id="copy-prompt" class="copy-btn">Copy</button></div>
+      <textarea id="build-prompt" readonly aria-label="Copy-paste prompt for your AI assistant or agent" spellcheck="false">FILL IN THESE BLANKS:
+Leaders (X handles): [LIST THE X HANDLES]
+Date range: [START DATE TO END DATE]
+Topic (optional): [ADD A TOPIC, OR LEAVE BLANK]
+
+Then do the rest yourself. If the leaders or date range are still blank, ask me for them first.
+
+1. Find each person's explicit predictions on X published within that date range. Limit the search to the topic if I gave one. Read linked threads and longer articles too. Skip jokes and advice that contains no prediction. List each prediction with the exact quote and a direct link to the post. Tell me about anyone for whom you found no predictions, or whose posts you could not access.
+2. Code each prediction into themes using https://github.com/marutimax/predictions-2027/blob/main/themes.md. If needed, or if you cannot open that list, create clearly defined themes from the predictions. Add new themes when a prediction does not fit.
+3. Count the different leaders mentioning each theme. Count each leader only once per theme and write the result as N of M leaders, where M is the number of leaders for whom you found predictions.
+4. Flag themes driven by one person, such as a theme mentioned by only one leader or one where a single leader made many of the predictions.
+5. Make a simple bar chart of these counts, labeled N of M. If you cannot create an image, use a table.
+6. Write a short summary of where these leaders agree, where they split, and what few of them mention. Check the quotes before saying people agree, and note that a missing topic does not mean someone ignores it.
+
+Verify every quote and link against the original post. Do not invent any quotes, links, predictions or counts. If you cannot search or verify something, tell me and ask me to paste the posts.</textarea>
+    </div>
+    <div class="prompt-actions">
+      <button type="button" id="expand-prompt" class="text-btn" aria-expanded="false" aria-controls="build-prompt">Show full prompt</button>
+      <span id="copy-status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="guide-link"><a href="https://github.com/marutimax/predictions-2027/blob/main/BUILD-YOUR-OWN.md">Full guide and templates</a></p>
   </section>
 
   <section class="how">
     <h2>How I counted</h2>
+    <ul>
+      <li>I included founders, CEOs and C-level leaders with at least 50,000 followers who posted an explicit prediction about 2027 on X between December 1 and December 31, 2026.</li>
+      <li>I narrowed more than 210 accounts down to 10 leaders, with one person per company.</li>
+      <li>A separate AI model re-coded the predictions blind and matched my coding on 31 of 34.</li>
+      <li>A missing topic does not mean anyone ignores it, because this chart is based only on the X posts I collected.</li>
+    </ul>
+    <details class="full-method">
+      <summary>Full method</summary>
     <p>I included a person only if they are a founder, lead, or researcher at an AI lab or an agent, developer-tool, or software company, or a well-known AI builder or investor, with at least 50,000 followers, and only if they posted an explicit prediction about 2027 on X between December 1 and December 31, 2026. The cutoff was December 31, 2026, 1:20 PM PT. I left out jokes and posts with no 2027 prediction, and I did not count advice on its own. I kept predictions that stated a likelihood.</p>
     <p>The searches surfaced more than 210 accounts. Of those, 92 had at least 10,000 followers and December 2026 posts mentioning 2027 or predictions. I reviewed 46 of them in detail. After review, 24 leaders remained. From those 24, I kept only founders, CEOs and C-level leaders, which left 17. From those 17, I kept the 10 most-followed, with at most one person per company, counting companies under the same owner as one company. Picking the 10 most-followed is my editorial choice, so these numbers describe these 10 people, not AI leaders in general. The 10 leaders account for 12 posts. One of them, Mustafa Suleyman, published his 2027 list in a longer article on X, and I read it in full.</p>
-    <p>I sorted 34 predictions from these 10 AI founders and CEOs into themes, and I counted each leader once per theme. I created the themes from the predictions I collected. The chart shows only themes that at least 2 of the 10 mention. Four themes were mentioned by only 1 of the 10: evals, agent interfaces and harnesses, forward deployed engineering, and new model architectures and lab competition. Without Mustafa Suleyman's long list, 7 themes still have at least 2 of the remaining 9. This counts which topics appear in these posts. It does not measure consensus or how strongly anyone holds a view. A separate AI model re-coded all 34 predictions blind, using only the quote and the theme definitions. It matched my coding on 31 of 34, and I reviewed each mismatch. This is not a survey. It is a count of public posts on X. The full data, every quote and a clickable chart are at <a href="https://marutimax.github.io/predictions-2027/">https://marutimax.github.io/predictions-2027/</a>.</p>
+    <p>I sorted 34 predictions from these 10 AI founders and CEOs into themes, and I counted each leader once per theme. I created the themes from the predictions I collected. The chart shows only themes that at least 2 of the 10 mention. Four themes were mentioned by only 1 of the 10: evals, agent interfaces and harnesses, forward deployed engineering, and new model architectures and lab competition. Without Mustafa Suleyman's long list, 7 themes still have at least 2 of the remaining 9. This counts which topics appear in these posts. It does not measure consensus or how strongly anyone holds a view. A separate AI model re-coded all 34 predictions blind, using only the quote and the theme definitions. It matched my coding on 31 of 34, and I reviewed each mismatch. When two themes differ by two leaders or fewer, I treat them as effectively tied. This is not a survey. It is based only on the X posts I collected. The full data, every quote and a clickable chart are at <a href="https://marutimax.github.io/predictions-2027/">https://marutimax.github.io/predictions-2027/</a>.</p>
+    </details>
   </section>
 </main>
 <script>
@@ -145,6 +204,58 @@ DATA.forEach((row, ri) => {
 
 document.addEventListener("click", (ev) => { if (openPanel && !openPanel.panel.contains(ev.target)) closePanel(); });
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closePanel(); });
+</script>
+<script>
+(() => {
+  const promptBox = document.getElementById("build-prompt");
+  const copyButton = document.getElementById("copy-prompt");
+  const status = document.getElementById("copy-status");
+  const expand = document.getElementById("expand-prompt");
+  let resetTimer;
+
+  expand.addEventListener("click", () => {
+    const open = expand.getAttribute("aria-expanded") !== "true";
+    expand.setAttribute("aria-expanded", String(open));
+    expand.textContent = open ? "Show less" : "Show full prompt";
+    promptBox.style.height = open ? promptBox.scrollHeight + "px" : "";
+  });
+
+  function selectPrompt() {
+    promptBox.focus({ preventScroll: true });
+    promptBox.select();
+    promptBox.setSelectionRange(0, promptBox.value.length);
+  }
+
+  copyButton.addEventListener("click", async () => {
+    clearTimeout(resetTimer);
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(promptBox.value);
+        copied = true;
+      }
+    } catch (e) {}
+    if (!copied) {
+      try {
+        selectPrompt();
+        copied = document.execCommand("copy");
+      } catch (e) {}
+      copyButton.focus({ preventScroll: true });
+    }
+    if (copied) {
+      copyButton.textContent = "Copied";
+      status.textContent = "The prompt is copied. Fill in the blanks after you paste it.";
+      resetTimer = setTimeout(() => {
+        copyButton.textContent = "Copy";
+        status.textContent = "";
+      }, 4000);
+    } else {
+      copyButton.textContent = "Copy";
+      selectPrompt();
+      status.textContent = "Automatic copying did not work. The prompt text is selected, so copy it using your device's copy option.";
+    }
+  });
+})();
 </script>
 </body>
 </html>
